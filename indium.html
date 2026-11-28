@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indium (In - 49) | Tinh Thể FCT, Màng Dẫn Điện ITO &amp; Mô Phỏng 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           BIẾN THIẾT KẾ (DESIGN TOKENS) - DARK MODE ÁNH BẠC & XANH CHÀM INDIUM
+           ===================================================================== */
+        :root {
+            --bg-deep: #080a0f;
+            --bg-surface: #0e121a;
+            --bg-elevated: #141a26;
+            --bg-card: rgba(16, 21, 32, 0.82);
+            --bg-card-hover: rgba(23, 30, 46, 0.94);
+
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-silver: rgba(203, 213, 225, 0.28);
+            --border-indigo: rgba(99, 102, 241, 0.42);
+            --border-sky: rgba(56, 189, 248, 0.38);
+
+            --text-primary: #f8fafc;
+            --text-silver: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --silver-light: #e2e8f0;
+            --silver-blue: #93c5fd;
+            --sky-glow: #38bdf8;
+            --indigo-accent: #6366f1;
+            --indigo-bright: #818cf8;
+            --violet-spectrum: #a78bfa;
+            --emerald-ok: #34d399;
+            --amber-warn: #fbbf24;
+            --rose-alert: #fb7185;
+
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 22px 54px -18px rgba(0, 0, 0, 0.78);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 14% 10%, rgba(99, 102, 241, 0.12), transparent 42%),
+                radial-gradient(circle at 84% 14%, rgba(56, 189, 248, 0.10), transparent 44%),
+                radial-gradient(circle at 50% 85%, rgba(147, 197, 253, 0.06), transparent 52%);
+            color: var(--text-silver);
+            font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.68;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        }
+
+        .font-mono {
+            font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 28px;
+            }
+        }
+
+        /* =====================================================================
+           THANH ĐIỀU HƯỚNG CỐ ĐỊNH (GLASSMORPHISM)
+           ===================================================================== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 70;
+            background: rgba(8, 10, 15, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 14px;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f8fafc, #93c5fd 52%, #6366f1 100%);
+            padding: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 22px rgba(99, 102, 241, 0.22);
+        }
+
+        .brand-badge-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 10.5px;
+            background: var(--bg-surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.05;
+        }
+
+        .brand-z {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--sky-glow);
+        }
+
+        .brand-sym {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+        }
+
+        .brand-tag {
+            display: none;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding-left: 10px;
+            margin-left: 8px;
+            border-left: 1px solid var(--border-subtle);
+        }
+
+        @media (min-width: 768px) {
+            .brand-tag {
+                display: inline-block;
+            }
+        }
+
+        .nav-menu {
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        @media (min-width: 960px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        .nav-menu a {
+            color: var(--text-silver);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid var(--border-indigo);
+            color: var(--indigo-bright);
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            background: rgba(99, 102, 241, 0.26);
+            color: #ffffff;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sky-glow);
+            box-shadow: 0 0 10px var(--sky-glow);
+            animation: pulseAnim 2.1s infinite;
+        }
+
+        @keyframes pulseAnim {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+
+        /* =====================================================================
+           BỐ CỤC CHUNG & TIÊU ĐỀ
+           ===================================================================== */
+        section {
+            padding: 84px 0;
+            border-top: 1px solid var(--border-subtle);
+            scroll-margin-top: 72px;
+        }
+
+        .hero-section {
+            border-top: none;
+            padding-top: 108px;
+            padding-bottom: 76px;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-section {
+                padding-top: 124px;
+                padding-bottom: 88px;
+            }
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--sky-glow);
+            margin-bottom: 10px;
+        }
+
+        .kicker.indigo {
+            color: var(--indigo-bright);
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.18;
+        }
+
+        .section-desc {
+            margin-top: 10px;
+            max-width: 740px;
+            color: var(--text-muted);
+            font-size: 15.5px;
+        }
+
+        .section-head {
+            margin-bottom: 38px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-silver);
+            background: var(--bg-card-hover);
+        }
+
+        /* =====================================================================
+           HERO SECTION & THẺ NGUYÊN TỐ CHUẨN (49 | In | Indium | 114.82)
+           ===================================================================== */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1.25fr 0.75fr;
+                gap: 44px;
+            }
+        }
+
+        .pill-meta {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            font-size: 12.5px;
+            color: var(--text-silver);
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.35rem, 5vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(120deg, #ffffff 0%, #cbd5e1 42%, #38bdf8 76%, #818cf8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-sub {
+            display: block;
+            margin-top: 12px;
+            font-size: clamp(1.1rem, 2.1vw, 1.45rem);
+            font-weight: 500;
+            color: var(--silver-blue);
+        }
+
+        .hero-lead {
+            margin-top: 18px;
+            font-size: 15.8px;
+            color: var(--text-silver);
+            max-width: 690px;
+        }
+
+        .hero-features {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-width: 690px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .hero-feat-box {
+            padding: 13px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .hero-feat-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .hero-feat-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .hero-cta-row {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f8fafc 0%, #93c5fd 52%, #6366f1 100%);
+            color: #07090f;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.26);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(99, 102, 241, 0.38);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-silver);
+        }
+
+        /* Thẻ Nguyên Tố Chuẩn: 49 | In | Indium | 114.82 */
+        .pt-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .pt-frame {
+            width: 100%;
+            max-width: 372px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(155deg, rgba(248, 250, 252, 0.34), rgba(56, 189, 248, 0.16) 50%, rgba(99, 102, 241, 0.32));
+            padding: 1.5px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .pt-box {
+            border-radius: calc(var(--radius-xl) - 1.5px);
+            background: linear-gradient(180deg, #111726 0%, #090c14 100%);
+            padding: 26px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pt-glow {
+            position: absolute;
+            top: -70px;
+            right: -70px;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.24), transparent 72%);
+            pointer-events: none;
+        }
+
+        .pt-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .pt-kicker {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+
+        .pt-z-val {
+            font-size: 46px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.05;
+            margin-top: 4px;
+        }
+
+        .pt-shells {
+            background: rgba(8, 10, 15, 0.78);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+            font-size: 11.5px;
+            line-height: 1.45;
+            text-align: right;
+            color: var(--text-silver);
+        }
+
+        .pt-shells .val-hi {
+            color: var(--sky-glow);
+            font-weight: 700;
+        }
+
+        .pt-center {
+            text-align: center;
+            margin: 22px 0 18px;
+        }
+
+        .pt-sym-big {
+            font-size: 86px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 55%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            user-select: none;
+        }
+
+        .pt-title-line {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pt-el-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+        }
+
+        .pt-mass-badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.18);
+            border: 1px solid var(--border-indigo);
+            color: var(--indigo-bright);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .pt-sub-line {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .pt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+        }
+
+        .pt-cell {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+        }
+
+        .pt-cell-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .pt-cell-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* =====================================================================
+           MÔ PHỎNG 3D TƯƠNG TÁC (HTML5 CANVAS)
+           ===================================================================== */
+        .sim-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .mode-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mode-tab-btn {
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-silver);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-tab-btn.active {
+            background: linear-gradient(135deg, #f8fafc, #38bdf8 55%, #818cf8 100%);
+            color: #070a10;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.28);
+        }
+
+        .sim-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        @media (min-width: 1024px) {
+            .sim-layout {
+                grid-template-columns: 1.58fr 0.92fr;
+            }
+        }
+
+        .canvas-box {
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(180deg, #0d121d 0%, #07090e 100%);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            min-height: 490px;
+            position: relative;
+            box-shadow: var(--shadow-card);
+        }
+
+        .canvas-hud {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 5;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .hud-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(8, 10, 15, 0.82);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .hud-tip {
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            background: rgba(8, 10, 15, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        #indiumCanvas {
+            width: 100%;
+            flex: 1;
+            min-height: 370px;
+            display: block;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #indiumCanvas:active {
+            cursor: grabbing;
+        }
+
+        .canvas-bottom-bar {
+            padding: 13px 16px;
+            background: rgba(8, 10, 15, 0.9);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-btn {
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .tool-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--border-silver);
+        }
+
+        .tool-btn.active-state {
+            background: rgba(99, 102, 241, 0.22);
+            border-color: var(--border-indigo);
+            color: var(--indigo-bright);
+        }
+
+        .slider-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-silver);
+        }
+
+        .slider-wrap input[type="range"] {
+            width: 118px;
+            accent-color: var(--sky-glow);
+            cursor: pointer;
+        }
+
+        .inspector-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .shell-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .shell-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 12.5px;
+        }
+
+        .shell-row.valence {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: var(--border-sky);
+            color: var(--sky-glow);
+            font-weight: 600;
+        }
+
+        .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .sim-status-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border-indigo);
+            font-size: 12.5px;
+        }
+
+        .cry-action-row {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            font-size: 12px;
+        }
+
+        /* =====================================================================
+           BẢNG THÔNG SỐ KỸ THUẬT
+           ===================================================================== */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 600px) {
+            .kpi-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .kpi-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi-box {
+            padding: 20px;
+        }
+
+        .kpi-lbl {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .kpi-val {
+            margin-top: 8px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .kpi-val .unit {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .kpi-note {
+            margin-top: 6px;
+            font-size: 12.5px;
+            color: var(--text-silver);
+        }
+
+        .table-card {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+        }
+
+        table.prop-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        table.prop-table th,
+        table.prop-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+        }
+
+        table.prop-table thead th {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            font-weight: 700;
+        }
+
+        table.prop-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        table.prop-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .td-prop {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .td-val {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .td-desc {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* =====================================================================
+           LỊCH SỬ KHÁM PHÁ & QUANG PHỔ CHÀM (INDIGO SPECTRUM)
+           ===================================================================== */
+        .history-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .history-layout {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .history-box {
+            padding: 24px;
+        }
+
+        .year-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: rgba(99, 102, 241, 0.16);
+            color: var(--indigo-bright);
+            border: 1px solid var(--border-indigo);
+        }
+
+        .year-pill.sky {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--sky-glow);
+            border-color: var(--border-sky);
+        }
+
+        .history-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .history-box p {
+            font-size: 14px;
+            color: var(--text-silver);
+        }
+
+        .spectrum-card {
+            margin-top: 24px;
+            padding: 22px 24px;
+        }
+
+        .spectrum-bar {
+            height: 22px;
+            border-radius: 999px;
+            margin-top: 12px;
+            position: relative;
+            background: linear-gradient(
+                90deg,
+                #7c3aed 0%,
+                #4f46e5 22%,
+                #2563eb 38%,
+                #3b82f6 45.1%,
+                #6366f1 45.2%,
+                #06b6d4 65%,
+                #22c55e 80%,
+                #eab308 92%,
+                #ef4444 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+        }
+
+        .spectrum-line-marker {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            left: 45.1%;
+            background: #ffffff;
+            box-shadow: 0 0 10px #ffffff, 0 0 18px #6366f1;
+        }
+
+        /* =====================================================================
+           TÍNH CHẤT & ỨNG DỤNG ITO + BIỂU ĐỒ SVG / CANVAS
+           ===================================================================== */
+        .props-apps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 640px) {
+            .props-apps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .props-apps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .app-box {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--silver-light);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .tag-badge.indigo {
+            background: rgba(99, 102, 241, 0.16);
+            color: var(--indigo-bright);
+            border-color: var(--border-indigo);
+        }
+
+        .tag-badge.sky {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--sky-glow);
+            border-color: var(--border-sky);
+        }
+
+        .app-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .app-box p {
+            font-size: 13.5px;
+            color: var(--text-silver);
+        }
+
+        .app-meta {
+            padding-top: 10px;
+            border-top: 1px solid rgba(148, 163, 184, 0.09);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .analytics-card {
+            padding: 24px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .analytics-grid {
+                grid-template-columns: 1.05fr 0.95fr;
+            }
+        }
+
+        #indiumChartCanvas {
+            width: 100%;
+            height: 310px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .sector-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sector-item-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sector-item-btn:hover,
+        .sector-item-btn.active {
+            background: rgba(99, 102, 241, 0.14);
+            border-color: var(--indigo-bright);
+        }
+
+        .sector-detail {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(8, 10, 15, 0.78);
+            border: 1px solid var(--border-subtle);
+            font-size: 13px;
+            color: var(--text-silver);
+        }
+
+        /* =====================================================================
+           AN TOÀN, MÔI TRƯỜNG & CHUỖI CUNG ỨNG
+           ===================================================================== */
+        .safety-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .safety-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .safety-box {
+            padding: 24px;
+        }
+
+        .flag-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .flag-pill.warn {
+            background: rgba(251, 191, 36, 0.14);
+            color: var(--amber-warn);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+
+        .flag-pill.indigo {
+            background: rgba(99, 102, 241, 0.16);
+            color: var(--indigo-bright);
+            border: 1px solid var(--border-indigo);
+        }
+
+        .flag-pill.emerald {
+            background: rgba(52, 211, 153, 0.14);
+            color: var(--emerald-ok);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+        }
+
+        .safety-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .safety-box p {
+            font-size: 13.5px;
+            color: var(--text-silver);
+        }
+
+        /* =====================================================================
+           FOOTER
+           ===================================================================== */
+        .site-footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--border-subtle);
+            background: #06080c;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-row {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng cố định -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="#tong-quan" class="brand-link" aria-label="Trang chủ nguyên tố Indium">
+                <div class="brand-badge">
+                    <div class="brand-badge-inner">
+                        <span class="brand-z font-mono">49</span>
+                        <span class="brand-sym font-mono">In</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="brand-name">INDIUM</span>
+                    <span class="brand-tag">Nhóm 13 • Mạng FCT &amp; ITO</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" aria-label="Điều hướng nội dung Indium">
+                <a href="#tong-quan">Tổng quan &amp; 3D</a>
+                <a href="#thong-so">Thông số kỹ thuật</a>
+                <a href="#lich-su">Lịch sử &amp; Quang phổ</a>
+                <a href="#ung-dung">Tính chất &amp; Ứng dụng ITO</a>
+                <a href="#an-toan">An toàn &amp; Chuỗi cung ứng</a>
+            </nav>
+
+            <a href="#mo-hinh-3d" class="nav-cta">
+                <span class="pulse-dot"></span>
+                <span>Mô phỏng 3D</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. TỔNG QUAN (HERO) & THẺ NGUYÊN TỐ CHUẨN -->
+    <section id="tong-quan" class="hero-section">
+        <div class="container hero-grid">
+            <div>
+                <div class="pill-meta">
+                    <span class="pulse-dot"></span>
+                    <span>Nguyên tố Z = 49 • Chu kỳ 5 • Nhóm 13 • Khối p</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="hero-gradient">Indium (In)</span>
+                    <span class="hero-sub">Kim Loại Mềm Ánh Bạc-Lam, Tinh Thể FCT &amp; Nền Tảng Màn Hình Cảm Ứng</span>
+                </h1>
+
+                <p class="hero-lead">
+                    Indium là kim loại hậu chuyển tiếp rất mềm, sáng bóng với sắc bạc hơi ngả xanh lam, dễ cắt bằng dao, phát ra âm thanh lách tách đặc trưng khi uốn cong (<em>indium cry</em>) và là thành phần cốt lõi trong màng dẫn điện trong suốt <strong>ITO (In₂O₃:Sn)</strong> cho màn hình cảm ứng, OLED và thiết bị quang điện tử hiện đại.
+                </p>
+
+                <div class="hero-features">
+                    <div class="hero-feat-box">
+                        <div class="hero-feat-title">🔪 Rất Mềm &amp; Dễ Cắt</div>
+                        <div class="hero-feat-sub">Độ cứng Mohs ~1.2, nóng chảy chỉ ở 156.60 °C</div>
+                    </div>
+                    <div class="hero-feat-box">
+                        <div class="hero-feat-title">🔊 Tiếng Kêu Tinh Thể</div>
+                        <div class="hero-feat-sub">Ma sát trượt vi tinh thể FCT tạo tiếng kêu khi bẻ</div>
+                    </div>
+                    <div class="hero-feat-box">
+                        <div class="hero-feat-title">📱 Màng Dẫn Điện ITO</div>
+                        <div class="hero-feat-sub">Vừa truyền quang cao vừa dẫn điện cho màn hình cảm ứng</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta-row">
+                    <a href="#mo-hinh-3d" class="btn btn-primary">Mở mô phỏng 3D (Nguyên tử • FCT • ITO)</a>
+                    <a href="#thong-so" class="btn btn-secondary">Xem bảng thông số</a>
+                    <a href="#ung-dung" class="btn btn-secondary">Ứng dụng ITO &amp; Kinh tế</a>
+                </div>
+            </div>
+
+            <!-- Thẻ Nguyên Tố Chuẩn Hóa Học: 49 | In | Indium | 114.82 -->
+            <div class="pt-wrap">
+                <div class="pt-frame">
+                    <div class="pt-box">
+                        <div class="pt-glow"></div>
+                        <div class="pt-header-row">
+                            <div>
+                                <div class="pt-kicker font-mono">Số hiệu nguyên tử</div>
+                                <div class="pt-z-val font-mono">49</div>
+                            </div>
+                            <div class="pt-shells font-mono" title="Phân bố electron theo 5 lớp">
+                                <div>K: 2</div>
+                                <div>L: 8</div>
+                                <div>M: 18</div>
+                                <div>N: 18</div>
+                                <div class="val-hi">O: 3 (5s² 5p¹)</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-center">
+                            <div class="pt-sym-big font-mono">In</div>
+                            <div class="pt-title-line">
+                                <span class="pt-el-name">Indium</span>
+                                <span class="pt-mass-badge font-mono">114.82</span>
+                            </div>
+                            <div class="pt-sub-line">Tên gọi bắt nguồn từ vạch quang phổ màu chàm (<em>indigo</em>)</div>
+                        </div>
+
+                        <div class="pt-grid">
+                            <div class="pt-cell">
+                                <span class="pt-cell-lbl">Nguyên tử khối chuẩn</span>
+                                <span class="pt-cell-val font-mono">114.818 u</span>
+                            </div>
+                            <div class="pt-cell">
+                                <span class="pt-cell-lbl">Cấu hình electron</span>
+                                <span class="pt-cell-val font-mono">[Kr] 4d¹⁰ 5s² 5p¹</span>
+                            </div>
+                            <div class="pt-cell">
+                                <span class="pt-cell-lbl">Khối lượng riêng</span>
+                                <span class="pt-cell-val font-mono">7.31 g/cm³</span>
+                            </div>
+                            <div class="pt-cell">
+                                <span class="pt-cell-lbl">Nóng chảy / Sôi</span>
+                                <span class="pt-cell-val font-mono">156.60 / 2072 °C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MÔ PHỎNG 3D TƯƠNG TÁC (HTML5 CANVAS THUẦN, 3 CHẾ ĐỘ) -->
+    <section id="mo-hinh-3d">
+        <div class="container">
+            <div class="sim-top-bar">
+                <div>
+                    <div class="kicker font-mono">Mô Phỏng 3D Tương Tác Trực Tiếp (HTML5 Canvas)</div>
+                    <h2 class="section-title">Khám Phá Nguyên Tử In, Tinh Thể FCT &amp; Màng ITO</h2>
+                    <p class="section-desc">Kéo chuột hoặc chạm để xoay 3D, cuộn chuột để thu phóng. Chuyển giữa 3 chế độ mô phỏng và điều chỉnh nhiệt độ từ 0 °C đến 160 °C.</p>
+                </div>
+
+                <div class="mode-tabs" role="tablist" aria-label="3 chế độ mô phỏng 3D của Indium">
+                    <button id="tabAtom" class="mode-tab-btn active" role="tab" aria-selected="true">
+                        1. Nguyên tử In (Z = 49)
+                    </button>
+                    <button id="tabFct" class="mode-tab-btn" role="tab" aria-selected="false">
+                        2. Mạng tinh thể FCT
+                    </button>
+                    <button id="tabIto" class="mode-tab-btn" role="tab" aria-selected="false">
+                        3. Màng dẫn điện ITO
+                    </button>
+                </div>
+            </div>
+
+            <div class="sim-layout">
+                <!-- Khung Canvas 3D -->
+                <div class="canvas-box">
+                    <div class="canvas-hud">
+                        <div class="hud-pill font-mono">
+                            <span class="pulse-dot"></span>
+                            <span id="hudTitle">CHẾ ĐỘ 1 • NGUYÊN TỬ ¹¹⁵In (49p + 66n • 2,8,18,18,3)</span>
+                        </div>
+                        <div class="hud-tip">Kéo xoay 3D • Cuộn thu phóng</div>
+                    </div>
+
+                    <canvas id="indiumCanvas" aria-label="Mô hình 3D tương tác nguyên tử Indium, tinh thể FCT và màng ITO"></canvas>
+
+                    <div class="canvas-bottom-bar">
+                        <div class="btn-group">
+                            <button id="btnPauseSpin" class="tool-btn">Tạm dừng xoay</button>
+                            <button id="btnResetCam" class="tool-btn">Đặt lại góc nhìn</button>
+                            <button id="btnToggleGuide" class="tool-btn active-state">Quỹ đạo / Lưới: Bật</button>
+                        </div>
+
+                        <!-- Thanh trượt nhiệt độ 0 °C -> 160 °C -->
+                        <div class="slider-wrap">
+                            <label for="tempRange" style="color: var(--sky-glow); font-weight: 600;">Nhiệt độ:</label>
+                            <input id="tempRange" type="range" min="0" max="160" step="0.5" value="25">
+                            <span id="tempValText" class="font-mono" style="color: var(--sky-glow); font-weight: 700; min-width: 64px; text-align: right;">25.0 °C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng giải thích chi tiết từng chế độ bên phải -->
+                <div class="card inspector-card">
+                    <!-- Chế độ 1 -->
+                    <div id="panelMode1">
+                        <div class="kicker font-mono" style="margin-bottom: 4px;">Cấu Hình [Kr] 4d¹⁰ 5s² 5p¹</div>
+                        <h3 style="font-size: 19px; font-weight: 700; color: var(--text-primary);">Hạt Nhân ¹¹⁵In &amp; 3 Electron Hóa Trị</h3>
+                        <p style="font-size: 13.5px; color: var(--text-silver); margin-top: 8px;">
+                            Hạt nhân <strong>¹¹⁵In</strong> (đồng vị chiếm ~95.7% tự nhiên) có <strong>49 proton</strong> và <strong>66 neutron</strong>. Lớp ngoài cùng O (n=5) chứa <strong>3 electron hóa trị</strong> (2 ở 5s và 1 ở 5p), giải thích trạng thái oxi hóa phổ biến <strong>+3</strong> và tính chất đặc trưng của Nhóm 13.
+                        </p>
+
+                        <div class="shell-rows font-mono">
+                            <div class="shell-row">
+                                <span><span class="swatch" style="background:#94a3b8;"></span>Lớp K (n=1)</span>
+                                <span>2 e⁻</span>
+                            </div>
+                            <div class="shell-row">
+                                <span><span class="swatch" style="background:#cbd5e1;"></span>Lớp L (n=2)</span>
+                                <span>8 e⁻</span>
+                            </div>
+                            <div class="shell-row">
+                                <span><span class="swatch" style="background:#e2e8f0;"></span>Lớp M (n=3)</span>
+                                <span>18 e⁻</span>
+                            </div>
+                            <div class="shell-row">
+                                <span><span class="swatch" style="background:#93c5fd;"></span>Lớp N (n=4, 4d¹⁰)</span>
+                                <span>18 e⁻</span>
+                            </div>
+                            <div class="shell-row valence">
+                                <span><span class="swatch" style="background:#38bdf8;"></span>Lớp O (n=5, 5s² 5p¹)</span>
+                                <span>3 e⁻ (Hóa trị)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 2 -->
+                    <div id="panelMode2" style="display: none;">
+                        <div class="kicker indigo font-mono" style="margin-bottom: 4px;">Face-Centered Tetragonal (c/a ≈ 1.52)</div>
+                        <h3 style="font-size: 19px; font-weight: 700; color: var(--text-primary);">Mạng Tinh Thể Tứ Phương Tâm Mặt (FCT)</h3>
+                        <p style="font-size: 13.5px; color: var(--text-silver); margin-top: 8px;">
+                            Khác với nhiều kim loại lập phương tâm diện (FCC), Indium kết tinh theo kiểu <strong>tứ phương tâm mặt (FCT)</strong> với trục c dài hơn cạnh đáy a (c/a ≈ 1.52). Nhiệt độ nóng chảy thấp (<strong>156.60 °C</strong>) và độ mềm cao giúp các mặt trượt dịch chuyển dễ dàng.
+                        </p>
+
+                        <div id="thermalStatusBox" class="sim-status-box">
+                            <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--text-primary);">
+                                <span>Trạng thái nhiệt (0–160 °C):</span>
+                                <span id="thermalStateLabel" style="color:var(--emerald-ok);">Rắn FCT dẻo mềm</span>
+                            </div>
+                            <div id="thermalDescLabel" style="margin-top:4px; color:var(--text-muted); font-size:12px;">
+                                Dao động nhiệt vừa phải; tinh thể có thể uốn cong và phát tiếng kêu đặc trưng.
+                            </div>
+                        </div>
+
+                        <div class="cry-action-row">
+                            <div>
+                                <div style="font-weight:700; color:var(--text-primary);">Hiệu ứng "Tiếng kêu Indium" (Indium Cry)</div>
+                                <div style="font-size:11.5px; color:var(--text-muted);">Mô phỏng biến dạng trượt vi tinh thể &amp; âm thanh lách tách</div>
+                            </div>
+                            <button id="btnBendCry" class="tool-btn active-state">Uốn tinh thể</button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 3 -->
+                    <div id="panelMode3" style="display: none;">
+                        <div class="kicker font-mono" style="margin-bottom: 4px;">Indium Tin Oxide (In₂O₃ : Sn)</div>
+                        <h3 style="font-size: 19px; font-weight: 700; color: var(--text-primary);">Màng Dẫn Điện Trong Suốt ITO</h3>
+                        <p style="font-size: 13.5px; color: var(--text-silver); margin-top: 8px;">
+                            Khi pha tạp Thiếc (Sn) vào oxit Indium (In₂O₃), vật liệu ITO vừa có <strong>độ truyền quang cao</strong> đối với ánh sáng nhìn thấy (sóng photon đi xuyên qua lớp màng trên), vừa duy trì <strong>mật độ electron dẫn</strong> di chuyển dọc lớp màng dưới.
+                        </p>
+
+                        <div class="sim-status-box">
+                            <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">Cơ chế hoạt động trên màn hình &amp; OLED:</div>
+                            <div style="color:var(--text-muted); font-size:12px; line-height:1.55;">
+                                • <strong>Truyền quang:</strong> Photon ánh sáng đi qua màng ITO.<br>
+                                • <strong>Dẫn điện:</strong> Electron chuyển động có hướng khi tăng nhiệt độ/kích thích.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-muted);">
+                        Mẹo: Kéo thanh trượt <strong>Nhiệt độ</strong> (0 °C – 160 °C) để theo dõi ngưỡng nóng chảy <strong>156.60 °C</strong> trên mô hình FCT.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BẢNG THÔNG SỐ KỸ THUẬT -->
+    <section id="thong-so">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker font-mono">Dữ Liệu Khoa Học Chuẩn</div>
+                <h2 class="section-title">Thông Số Vật Lý &amp; Hóa Học Của Indium</h2>
+                <p class="section-desc">Các đại lượng đặc trưng của nguyên tố Indium (In, Z = 49) ở điều kiện chuẩn và phân bố đồng vị tự nhiên.</p>
+            </div>
+
+            <div class="kpi-row">
+                <div class="card kpi-box">
+                    <div class="kpi-lbl">Nguyên tử khối chuẩn</div>
+                    <div class="kpi-val font-mono">114.818 <span class="unit">u</span></div>
+                    <div class="kpi-note">Số hiệu nguyên tử Z = 49 • Nhóm 13, Chu kỳ 5</div>
+                </div>
+                <div class="card kpi-box">
+                    <div class="kpi-lbl">Khối lượng riêng</div>
+                    <div class="kpi-val font-mono">7.31 <span class="unit">g/cm³</span></div>
+                    <div class="kpi-note">Ở 20 °C • Mạng tứ phương tâm mặt (FCT)</div>
+                </div>
+                <div class="card kpi-box">
+                    <div class="kpi-lbl">Điểm nóng chảy</div>
+                    <div class="kpi-val font-mono">156.60 <span class="unit">°C</span></div>
+                    <div class="kpi-note">429.75 K • Nhiệt nóng chảy ~3.26 kJ/mol</div>
+                </div>
+                <div class="card kpi-box">
+                    <div class="kpi-lbl">Điểm sôi</div>
+                    <div class="kpi-val font-mono">2072 <span class="unit">°C</span></div>
+                    <div class="kpi-note">2345 K • Nhiệt hóa hơi ~231.8 kJ/mol</div>
+                </div>
+            </div>
+
+            <div class="card table-card">
+                <table class="prop-table">
+                    <thead>
+                        <tr>
+                            <th>Thông số</th>
+                            <th>Giá trị</th>
+                            <th>Giải thích &amp; đặc điểm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-prop">Số hiệu nguyên tử &amp; Vị trí</td>
+                            <td class="td-val font-mono">Z = 49 • Nhóm 13, Chu kỳ 5, Khối p</td>
+                            <td class="td-desc">Nằm giữa Cadmi (Z=48) và Thiếc (Z=50)</td>
+                        </tr>
+                        <tr>
+                            <td class="td-prop">Cấu hình &amp; phân bố electron</td>
+                            <td class="td-val font-mono">[Kr] 4d¹⁰ 5s² 5p¹ • (2, 8, 18, 18, 3)</td>
+                            <td class="td-desc">3 electron hóa trị ở lớp ngoài cùng n = 5</td>
+                        </tr>
+                        <tr>
+                            <td class="td-prop">Số oxi hóa phổ biến</td>
+                            <td class="td-val font-mono">+3 (phổ biến nhất), +1</td>
+                            <td class="td-desc">Hợp chất In(III) bền vững; hợp chất In(I) ít gặp hơn</td>
+                        </tr>
+                        <tr>
+                            <td class="td-prop">Cấu trúc tinh thể</td>
+                            <td class="td-val">Tứ phương tâm mặt (FCT)</td>
+                            <td class="td-desc">Tỷ số trục c/a ≈ 1.52 (a ≈ 325.2 pm, c ≈ 494.6 pm)</td>
+                        </tr>
+                        <tr>
+                            <td class="td-prop">Độ dẫn điện &amp; dẫn nhiệt</td>
+                            <td class="td-val font-mono">~1.16 × 10⁷ S/m • 81.8 W/(m·K)</td>
+                            <td class="td-desc">Độ âm điện Pauling: 1.78 • Bán kính nguyên tử: ~167 pm</td>
+                        </tr>
+                        <tr>
+                            <td class="td-prop">Đồng vị tự nhiên</td>
+                            <td class="td-val font-mono">¹¹³In (bền, ~4.29%) &amp; ¹¹⁵In (~95.71%)</td>
+                            <td class="td-desc">¹¹⁵In là đồng vị phóng xạ yếu tự nhiên với chu kỳ bán rã cực dài (~4.41 × 10¹⁴ năm)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LỊCH SỬ KHÁM PHÁ & QUANG PHỔ -->
+    <section id="lich-su">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker indigo font-mono">Dấu Ấn Quang Phổ Học Năm 1863</div>
+                <h2 class="section-title">Lịch Sử Khám Phá Indium Tại Freiberg</h2>
+                <p class="section-desc">Phát hiện nhờ phương pháp phân tích quang phổ phát xạ, mang tên vạch sáng màu chàm đặc trưng.</p>
+            </div>
+
+            <div class="history-layout">
+                <div class="card history-box">
+                    <span class="year-pill font-mono">Năm 1863 • Freiberg, Đức</span>
+                    <h3>Ferdinand Reich &amp; Hieronymous T. Richter</h3>
+                    <p>
+                        Năm 1863, tại Học viện Khai mỏ Freiberg (Đức), <strong>Ferdinand Reich</strong> tìm kiếm Thalli trong quặng kẽm (sphalerite). Do bị mù màu đỏ-lục, ông nhờ cộng sự trẻ <strong>Hieronymous Theodor Richter</strong> quan sát quang phổ của mẫu khi nung trên ngọn lửa Bunsen.
+                    </p>
+                </div>
+
+                <div class="card history-box">
+                    <span class="year-pill sky font-mono">Vạch Quang Phổ Màu Chàm</span>
+                    <h3>Nguồn Gốc Tên Gọi "Indium"</h3>
+                    <p>
+                        Thay vì vạch xanh lục của Thalli, quang phổ xuất hiện một <strong>vạch phát xạ màu chàm (indigo)</strong> sáng rõ chưa từng được ghi nhận trước đó. Hai nhà khoa học đặt tên nguyên tố mới là <strong>Indium</strong> theo sắc chàm đặc trưng này.
+                    </p>
+                </div>
+
+                <div class="card history-box">
+                    <span class="year-pill font-mono">Năm 1864 – 1867</span>
+                    <h3>Cô Lập Kim Loại &amp; Triển Lãm Paris 1867</h3>
+                    <p>
+                        Richter đã tách thành công kim loại Indium nguyên chất vào năm 1864 và trưng bày mẫu thỏi Indium nặng khoảng 0.5 kg tại Triển lãm Thế giới Paris năm 1867, đánh dấu bước chuyển từ phát hiện quang phổ sang nghiên cứu vật liệu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card spectrum-card">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                    <strong style="color:var(--text-primary); font-size:15px;">Minh họa dải quang phổ khả kiến &amp; vạch chàm đặc trưng của Indium (~451.1 nm)</strong>
+                    <span class="font-mono" style="font-size:12px; color:var(--indigo-bright);">Vạch xanh chàm nổi bật (~451.1 nm)</span>
+                </div>
+                <div class="spectrum-bar" aria-hidden="true">
+                    <div class="spectrum-line-marker"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TÍNH CHẤT & ỨNG DỤNG ITO + BIỂU ĐỒ CANVAS -->
+    <section id="ung-dung">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker font-mono">Tính Chất Đặc Trưng, Ứng Dụng Công Nghệ &amp; Kinh Tế</div>
+                <h2 class="section-title">Từ Màng Dẫn Điện ITO Đến Quang Điện Tử Hiện Đại</h2>
+                <p class="section-desc">Indium kết hợp sự mềm dẻo cơ học hiếm có với các ứng dụng điện tử, quang học và bán dẫn tiên tiến.</p>
+            </div>
+
+            <div class="props-apps-grid">
+                <div class="card app-box">
+                    <div>
+                        <span class="tag-badge indigo font-mono">Ứng Dụng Chủ Lực (~60–70%)</span>
+                        <h3>Màng Dẫn Điện Trong Suốt ITO (In₂O₃:Sn)</h3>
+                        <p>
+                            Hỗn hợp oxit Indium và oxit Thiếc tạo lớp màng mỏng trong suốt với ánh sáng nhìn thấy nhưng dẫn điện tốt, dùng làm điện cực trong màn hình cảm ứng điện thoại/máy tính bảng, màn hình LCD, OLED và một số pin mặt trời.
+                        </p>
+                    </div>
+                    <div class="app-meta font-mono">In₂O₃ pha tạp Sn • Truyền quang cao + Dẫn điện</div>
+                </div>
+
+                <div class="card app-box">
+                    <div>
+                        <span class="tag-badge sky font-mono">Tính Chất Cơ Học &amp; Nhiệt</span>
+                        <h3>Hợp Kim Nóng Chảy Thấp &amp; Hàn Chân Chip</h3>
+                        <p>
+                            Nhờ điểm nóng chảy thấp (156.60 °C) và khả năng làm ướt bề mặt tốt, Indium và các hợp kim Indium (như In-Bi, In-Sn, In-Ag) được dùng trong hàn lắp ráp linh kiện nhạy nhiệt, mối nối chân không và vật liệu giao diện nhiệt (TIM).
+                        </p>
+                    </div>
+                    <div class="app-meta font-mono">Nóng chảy 156.60 °C • Độ dẻo &amp; dẫn nhiệt tốt</div>
+                </div>
+
+                <div class="card app-box">
+                    <div>
+                        <span class="tag-badge font-mono">Bán Dẫn Hợp Chất III-V</span>
+                        <h3>Indium Phosphide (InP) &amp; InGaAs</h3>
+                        <p>
+                            Là vật liệu bán dẫn nền tảng cho laser viễn thông quang học, bộ tách sóng quang tốc độ cao trong cáp quang đường dài, linh kiện tần số cao (mmWave / 5G+) và tế bào quang điện hiệu suất cao.
+                        </p>
+                    </div>
+                    <div class="app-meta font-mono">InP • InGaAs • Truyền dẫn quang tốc độ cao</div>
+                </div>
+
+                <div class="card app-box">
+                    <div>
+                        <span class="tag-badge sky font-mono">Năng Lượng Tái Tạo</span>
+                        <h3>Pin Mặt Trời Màng Mỏng CIGS</h3>
+                        <p>
+                            Hợp chất đồng-indi-gali-selenua (Cu(In,Ga)Se₂ — CIGS) sử dụng Indium làm thành phần hấp thụ quang điện trong các tấm pin mặt trời màng mỏng linh hoạt và hiệu suất chuyển hóa năng lượng cao.
+                        </p>
+                    </div>
+                    <div class="app-meta font-mono">Cu(In,Ga)Se₂ (CIGS) • Quang điện màng mỏng</div>
+                </div>
+
+                <div class="card app-box">
+                    <div>
+                        <span class="tag-badge indigo font-mono">Hiện Tượng Vật Lý Đặc Trưng</span>
+                        <h3>Độ Mềm &amp; "Tiếng Kêu Indium"</h3>
+                        <p>
+                            Indium mềm đến mức có thể ấn lõm bằng móng tay và cắt gọn bằng dao. Khi uốn cong thanh Indium tinh khiết, các mặt tinh thể FCT trượt lên nhau tạo âm thanh lách tách nhẹ nhàng tương tự "tiếng kêu thiếc" (tin cry).
+                        </p>
+                    </div>
+                    <div class="app-meta font-mono">Độ cứng Mohs ~1.2 • Trượt vi tinh thể FCT</div>
+                </div>
+
+                <div class="card app-box">
+                    <div>
+                        <span class="tag-badge font-mono">Kinh Tế &amp; Tái Chế</span>
+                        <h3>Nguồn Thu Hồi Từ Kẽm &amp; Tái Chế ITO</h3>
+                        <p>
+                            Indium không có quặng riêng lẻ đáng kể mà chủ yếu tách ra từ bã/xỉ luyện kẽm. Bên cạnh khai thác sơ cấp, việc <strong>tái chế phế liệu cắt gọt và bia phún xạ ITO thu hồi</strong> đóng vai trò quan trọng giúp ổn định nguồn cung.
+                        </p>
+                    </div>
+                    <div class="app-meta font-mono">Sản phẩm phụ luyện kẽm + Tái chế phế liệu ITO</div>
+                </div>
+            </div>
+
+            <!-- Biểu đồ phân bổ nhu cầu Indium tương tác bằng HTML5 Canvas -->
+            <div class="card analytics-card">
+                <div class="analytics-grid">
+                    <div>
+                        <div class="kicker indigo font-mono" style="margin-bottom: 4px;">Biểu Đồ Cơ Cấu Tiêu Thụ (Canvas)</div>
+                        <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">
+                            Cơ Cấu Tiêu Thụ Indium Toàn Cầu Theo Lĩnh Vực
+                        </h3>
+                        <canvas id="indiumChartCanvas" aria-label="Biểu đồ cơ cấu tiêu thụ Indium toàn cầu"></canvas>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                            Nhấp vào từng mục hoặc từng phần biểu đồ để xem ghi chú (tỷ trọng tham chiếu xu hướng công nghiệp):
+                        </div>
+                        <div id="sectorButtonsList" class="sector-list"></div>
+                        <div id="sectorInfoBox" class="sector-detail"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. AN TOÀN, MÔI TRƯỜNG & CHUỖI CUNG ỨNG -->
+    <section id="an-toan">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker font-mono">An Toàn Nghề Nghiệp, Sinh Thái &amp; Chuỗi Cung Ứng</div>
+                <h2 class="section-title">An Toàn Hợp Chất Indium &amp; Tính Bền Vững Nguồn Cung</h2>
+                <p class="section-desc">Quản lý an toàn bụi/hợp chất Indium trong sản xuất và tối ưu vòng đời vật liệu qua tái chế.</p>
+            </div>
+
+            <div class="safety-grid">
+                <div class="card safety-box">
+                    <span class="flag-pill warn font-mono">An Toàn Hô Hấp &amp; Lao Động</span>
+                    <h3>Lưu Ý Độc Tính Bụi &amp; Hợp Chất Indium</h3>
+                    <p>
+                        Indium kim loại nguyên khối ít gây rủi ro tiếp xúc thông thường, nhưng <strong>bụi mịn, sol khí và hợp chất Indium</strong> (đặc biệt các hạt mịn phát sinh khi mài, cắt, phún xạ hoặc gia công ITO) có thể gây kích ứng và tổn thương phổi nếu hít phải kéo dài. Nhà máy hiện đại áp dụng thông gió hút cục bộ, kiểm soát bụi và trang bị bảo hộ hô hấp chuẩn.
+                    </p>
+                </div>
+
+                <div class="card safety-box">
+                    <span class="flag-pill indigo font-mono">Độ Khan Hiếm Trong Vỏ Trái Đất</span>
+                    <h3>Tính Khan Hiếm Tương Đối</h3>
+                    <p>
+                        Hàm lượng Indium trong vỏ Trái Đất rất thấp (chỉ cỡ phần triệu thấp, tương đương hoặc thấp hơn đôi chút so với Bạc) và hiếm khi tập trung thành mỏ chính. Do đó, sản lượng phụ thuộc chặt chẽ vào quy mô khai thác và tinh luyện kẽm cũng như nhu cầu màn hình và quang điện tử.
+                    </p>
+                </div>
+
+                <div class="card safety-box">
+                    <span class="flag-pill emerald font-mono">Kinh Tế Tuần Hoàn</span>
+                    <h3>Vai Trò Then Chốt Của Tái Chế ITO</h3>
+                    <p>
+                        Trong quá trình chế tạo bia phún xạ và phủ màng ITO, một phần Indium nằm ở phần vật liệu dư thừa hoặc phế liệu sản xuất được thu gom và tinh luyện lại để tái sử dụng, góp phần giảm áp lực khai thác sơ cấp và kiểm soát phát thải vào môi trường.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <div>
+                <strong style="color: var(--text-primary);">Indium (In • Z = 49)</strong> — Trang giới thiệu khoa học tương tác bằng HTML, CSS &amp; JavaScript thuần.
+            </div>
+            <div class="font-mono">
+                [Kr] 4d¹⁰ 5s² 5p¹ • FCT • 114.818 u
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           MÔ PHỎNG 3D TƯƠNG TÁC: NGUYÊN TỬ In (Z=49), TINH THỂ FCT & MÀNG ITO
+           ===================================================================== */
+        (function () {
+            const canvas = document.getElementById("indiumCanvas");
+            const ctx = canvas.getContext("2d");
+
+            // Trạng thái mô phỏng
+            let activeMode = "atom"; // "atom" | "fct" | "ito"
+            let autoRotate = true;
+            let showGuides = true;
+            let tempCelsius = 25.0; // 0 -> 160 °C
+            let bendPulse = 0.0;    // Hiệu ứng uốn cong / tiếng kêu Indium (0 -> 1)
+            let tClock = 0.0;
+
+            // Góc xoay 3D & thu phóng
+            let rotX = 0.36;
+            let rotY = 0.52;
+            let zoom = 1.0;
+
+            // Kéo chuột / chạm
+            let isDragging = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            // Cấu hình 5 lớp vỏ electron của Indium: 2, 8, 18, 18, 3 (tổng 49 e-)
+            const shells = [
+                { name: "K", count: 2,  radius: 42,  tiltX: 0.35,  tiltZ: 0.22,  speed: 1.9,  color: "#94a3b8", valence: false },
+                { name: "L", count: 8,  radius: 72,  tiltX: -0.46, tiltZ: 0.54,  speed: 1.45, color: "#cbd5e1", valence: false },
+                { name: "M", count: 18, radius: 106, tiltX: 0.72,  tiltZ: -0.36, speed: 1.08, color: "#e2e8f0", valence: false },
+                { name: "N", count: 18, radius: 140, tiltX: -0.28, tiltZ: -0.64, speed: 0.80, color: "#93c5fd", valence: false },
+                { name: "O", count: 3,  radius: 176, tiltX: 0.24,  tiltZ: 0.80,  speed: 0.64, color: "#38bdf8", valence: true  }
+            ];
+
+            // Hạt nhân 3D (49 proton + 66 neutron -> hiển thị 38 hạt đại diện cân đối)
+            const nucleus = [];
+            for (let i = 0; i < 38; i++) {
+                const phi = Math.acos(-1 + (2 * i) / 38);
+                const theta = Math.sqrt(38 * Math.PI) * phi;
+                const r = 12 + (i % 3) * 3;
+                nucleus.push({
+                    x: r * Math.cos(theta) * Math.sin(phi),
+                    y: r * Math.sin(theta) * Math.sin(phi),
+                    z: r * Math.cos(phi),
+                    isProton: i % 2 === 0
+                });
+            }
+
+            // Mạng tinh thể Tứ phương tâm mặt (FCT - Face-Centered Tetragonal):
+            // Trục c dài hơn cạnh đáy a (c/a ≈ 1.52): 8 đỉnh + 6 tâm mặt
+            const baseA = 78;
+            const baseC = baseA * 1.52; // ~118.6 -> tạo hình chữ nhật đứng tứ phương đặc trưng
+            const fctCorners = [];
+            for (let x of [-1, 1]) {
+                for (let y of [-1, 1]) {
+                    for (let z of [-1, 1]) {
+                        fctCorners.push({
+                            x: x * baseA,
+                            y: y * (baseC * 0.5),
+                            z: z * baseA
+                        });
+                    }
+                }
+            }
+
+            const fctFaces = [
+                { x:  baseA, y: 0, z: 0 },
+                { x: -baseA, y: 0, z: 0 },
+                { x: 0, y:  baseC * 0.5, z: 0 },
+                { x: 0, y: -baseC * 0.5, z: 0 },
+                { x: 0, y: 0, z:  baseA },
+                { x: 0, y: 0, z: -baseA }
+            ];
+
+            const fctEdges = [
+                [0,1], [0,2], [0,4], [1,3], [1,5], [2,3],
+                [2,6], [3,7], [4,5], [4,6], [5,7], [6,7]
+            ];
+
+            // Dữ liệu cho Chế độ 3: Màng dẫn điện trong suốt ITO (In2O3:Sn)
+            const itoPhotons = [
+                { x: -95, y: -155, z: -30, speed: 0.72, phase: 0.0 },
+                { x: -35, y: -155, z:  25, speed: 0.65, phase: 0.25 },
+                { x:  25, y: -155, z: -20, speed: 0.78, phase: 0.52 },
+                { x:  85, y: -155, z:  30, speed: 0.68, phase: 0.78 }
+            ];
+
+            const itoElectrons = [];
+            for (let i = 0; i < 18; i++) {
+                itoElectrons.push({
+                    x: -130 + (i / 18) * 260,
+                    y: 12 + ((i % 3) - 1) * 14,
+                    z: ((i % 5) - 2) * 22,
+                    speed: 0.65 + (i % 4) * 0.18,
+                    phase: i * 0.6
+                });
+            }
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(rect.width * dpr);
+                canvas.height = Math.floor(rect.height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+
+            function rotate3D(x, y, z, rx, ry) {
+                const x1 = x * Math.cos(ry) - z * Math.sin(ry);
+                const z1 = z * Math.cos(ry) + x * Math.sin(ry);
+                const y2 = y * Math.cos(rx) - z1 * Math.sin(rx);
+                const z2 = z1 * Math.cos(rx) + y * Math.sin(rx);
+                return { x: x1, y: y2, z: z2 };
+            }
+
+            function project(pt, width, height) {
+                const fov = 560;
+                const scale = (fov / (fov + pt.z)) * zoom;
+                return {
+                    x: width / 2 + pt.x * scale,
+                    y: height / 2 + pt.y * scale,
+                    scale: scale,
+                    z: pt.z
+                };
+            }
+
+            function drawSphere(x, y, radius, baseCol, lightCol) {
+                if (radius <= 0.5) return;
+                const g = ctx.createRadialGradient(
+                    x - radius * 0.35, y - radius * 0.35, radius * 0.08,
+                    x, y, radius
+                );
+                g.addColorStop(0, lightCol);
+                g.addColorStop(0.58, baseCol);
+                g.addColorStop(1, "#07090e");
+
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = g;
+                ctx.fill();
+            }
+
+            // -----------------------------------------------------------------
+            // CHẾ ĐỘ 1: NGUYÊN TỬ INDIUM (Z = 49)
+            // -----------------------------------------------------------------
+            function drawAtomMode(width, height) {
+                const queue = [];
+
+                const centerPr = project({ x: 0, y: 0, z: 0 }, width, height);
+                const aura = ctx.createRadialGradient(centerPr.x, centerPr.y, 2, centerPr.x, centerPr.y, 44 * zoom);
+                aura.addColorStop(0, "rgba(99, 102, 241, 0.30)");
+                aura.addColorStop(1, "rgba(8, 10, 15, 0)");
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(centerPr.x, centerPr.y, 44 * zoom, 0, Math.PI * 2);
+                ctx.fill();
+
+                nucleus.forEach((p) => {
+                    const r = rotate3D(p.x, p.y, p.z, rotX + tClock * 0.22, rotY + tClock * 0.32);
+                    const pr = project(r, width, height);
+                    queue.push({
+                        z: pr.z,
+                        draw: () => {
+                            drawSphere(
+                                pr.x, pr.y, 5.2 * pr.scale,
+                                p.isProton ? "#818cf8" : "#cbd5e1",
+                                "#ffffff"
+                            );
+                        }
+                    });
+                });
+
+                shells.forEach((sh) => {
+                    if (showGuides) {
+                        ctx.beginPath();
+                        const steps = 68;
+                        for (let i = 0; i <= steps; i++) {
+                            const a = (i / steps) * Math.PI * 2;
+                            const ox = Math.cos(a) * sh.radius;
+                            const oz = Math.sin(a) * sh.radius;
+                            const t = rotate3D(ox, 0, oz, sh.tiltX, sh.tiltZ);
+                            const w = rotate3D(t.x, t.y, t.z, rotX, rotY);
+                            const pr = project(w, width, height);
+                            if (i === 0) ctx.moveTo(pr.x, pr.y);
+                            else ctx.lineTo(pr.x, pr.y);
+                        }
+                        ctx.strokeStyle = sh.valence ? "rgba(56, 189, 248, 0.45)" : "rgba(203, 213, 225, 0.14)";
+                        ctx.lineWidth = sh.valence ? 1.7 : 1;
+                        ctx.stroke();
+
+                        const lblPt = project(
+                            rotate3D(
+                                rotate3D(sh.radius, 0, 0, sh.tiltX, sh.tiltZ).x,
+                                rotate3D(sh.radius, 0, 0, sh.tiltX, sh.tiltZ).y,
+                                rotate3D(sh.radius, 0, 0, sh.tiltX, sh.tiltZ).z,
+                                rotX, rotY
+                            ),
+                            width, height
+                        );
+                        ctx.font = "600 11px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = sh.valence ? "#38bdf8" : "rgba(203, 213, 225, 0.72)";
+                        ctx.fillText(`${sh.name} (${sh.count})`, lblPt.x + 6, lblPt.y - 4);
+                    }
+
+                    for (let e = 0; e < sh.count; e++) {
+                        const ang = (e / sh.count) * Math.PI * 2 + tClock * sh.speed;
+                        const ex = Math.cos(ang) * sh.radius;
+                        const ez = Math.sin(ang) * sh.radius;
+                        const t = rotate3D(ex, 0, ez, sh.tiltX, sh.tiltZ);
+                        const w = rotate3D(t.x, t.y, t.z, rotX, rotY);
+                        const pr = project(w, width, height);
+
+                        queue.push({
+                            z: pr.z,
+                            draw: () => {
+                                const rSize = (sh.valence ? 5.3 : 3.4) * pr.scale;
+                                if (sh.valence) {
+                                    ctx.beginPath();
+                                    ctx.arc(pr.x, pr.y, rSize * 2.3, 0, Math.PI * 2);
+                                    ctx.fillStyle = "rgba(56, 189, 248, 0.24)";
+                                    ctx.fill();
+                                }
+                                drawSphere(pr.x, pr.y, rSize, sh.color, "#ffffff");
+                            }
+                        });
+                    }
+                });
+
+                queue.sort((a, b) => b.z - a.z);
+                queue.forEach((item) => item.draw());
+            }
+
+            // -----------------------------------------------------------------
+            // CHẾ ĐỘ 2: MẠNG TINH THỂ TỨ PHƯƠNG TÂM MẶT (FCT) & NHIỆT / TIẾNG KÊU
+            // -----------------------------------------------------------------
+            function applyBendAndThermal(pt, idx) {
+                const heatNorm = Math.min(Math.max(tempCelsius / 160.0, 0), 1);
+                const nearMelt = Math.max(0, (tempCelsius - 140) / 20);
+                const vibAmp = 0.7 + Math.pow(heatNorm, 1.5) * 14.5;
+                const vibFreq = 4.5 + heatNorm * 16.0;
+
+                // Hiệu ứng uốn cong tinh thể (indium cry) khi người dùng bấm nút
+                const bendCurve = Math.sin(bendPulse * Math.PI);
+                const bendOffsetX = bendCurve * Math.pow(pt.y / (baseC * 0.5), 2) * 28;
+                const cryJitter = bendCurve > 0.05 ? Math.sin(tClock * 55 + idx * 2.1) * bendCurve * 5.5 : 0;
+
+                const meltDrift = nearMelt * Math.cos(tClock * 1.6 + idx * 1.3) * 12;
+
+                const vx = pt.x + bendOffsetX + meltDrift + Math.sin(tClock * vibFreq + idx) * vibAmp + cryJitter;
+                const vy = pt.y + Math.cos(tClock * vibFreq * 1.1 + idx * 0.8) * vibAmp;
+                const vz = pt.z + Math.sin(tClock * vibFreq * 0.9 + idx * 1.5) * vibAmp;
+
+                return { x: vx, y: vy, z: vz };
+            }
+
+            function drawFctMode(width, height) {
+                const heatNorm = Math.min(Math.max(tempCelsius / 160.0, 0), 1);
+                const isMelted = tempCelsius >= 156.6;
+
+                const transformedCorners = fctCorners.map((c, idx) => applyBendAndThermal(c, idx));
+                const projCorners = transformedCorners.map((c) => project(rotate3D(c.x, c.y, c.z, rotX, rotY), width, height));
+                const projFaces = fctFaces.map((f, idx) => {
+                    const tf = applyBendAndThermal(f, idx + 20);
+                    return project(rotate3D(tf.x, tf.y, tf.z, rotX, rotY), width, height);
+                });
+
+                if (showGuides && !isMelted) {
+                    ctx.strokeStyle = "rgba(147, 197, 253, 0.30)";
+                    ctx.lineWidth = 1.5;
+                    fctEdges.forEach(([i, j]) => {
+                        ctx.beginPath();
+                        ctx.moveTo(projCorners[i].x, projCorners[i].y);
+                        ctx.lineTo(projCorners[j].x, projCorners[j].y);
+                        ctx.stroke();
+                    });
+
+                    // Vẽ đường nối tâm mặt để nhấn mạnh cấu trúc tứ phương tâm mặt (FCT)
+                    ctx.strokeStyle = "rgba(129, 140, 248, 0.22)";
+                    ctx.setLineDash([4, 4]);
+                    for (let i = 0; i < projFaces.length; i++) {
+                        for (let j = i + 1; j < projFaces.length; j++) {
+                            const dx = fctFaces[i].x - fctFaces[j].x;
+                            const dy = fctFaces[i].y - fctFaces[j].y;
+                            const dz = fctFaces[i].z - fctFaces[j].z;
+                            if (Math.hypot(dx, dy, dz) < baseA * 1.75) {
+                                ctx.beginPath();
+                                ctx.moveTo(projFaces[i].x, projFaces[i].y);
+                                ctx.lineTo(projFaces[j].x, projFaces[j].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    ctx.setLineDash([]);
+                }
+
+                const queue = [];
+                const atomCol = isMelted ? "#fbbf24" : (heatNorm > 0.72 ? "#93c5fd" : "#e2e8f0");
+                const faceCol = isMelted ? "#f59e0b" : "#38bdf8";
+
+                projCorners.forEach((p) => {
+                    queue.push({
+                        z: p.z,
+                        draw: () => drawSphere(p.x, p.y, 12.5 * p.scale, atomCol, "#ffffff")
+                    });
+                });
+
+                projFaces.forEach((p) => {
+                    queue.push({
+                        z: p.z,
+                        draw: () => drawSphere(p.x, p.y, 14.0 * p.scale, faceCol, "#ffffff")
+                    });
+                });
+
+                queue.sort((a, b) => b.z - a.z);
+                queue.forEach((item) => item.draw());
+
+                if (showGuides) {
+                    const topPt = project(rotate3D(0, -(baseC * 0.5) - 24, 0, rotX, rotY), width, height);
+                    ctx.font = "600 11px 'JetBrains Mono', monospace";
+                    ctx.fillStyle = isMelted ? "#fbbf24" : "#93c5fd";
+                    ctx.textAlign = "center";
+                    ctx.fillText(isMelted ? "PHA LỎNG (> 156.60 °C)" : "FCT: c/a ≈ 1.52", topPt.x, topPt.y);
+                    ctx.textAlign = "left";
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // CHẾ ĐỘ 3: MÀNG DẪN ĐIỆN TRONG SUỐT ITO (In₂O₃ : Sn)
+            // -----------------------------------------------------------------
+            function drawItoMode(width, height) {
+                const heatNorm = Math.min(Math.max(tempCelsius / 160.0, 0), 1);
+
+                // Vẽ khối lớp màng ITO bán trong suốt nằm ngang ở giữa
+                const slabW = 140;
+                const slabH = 16;
+                const slabD = 90;
+                const slabCorners = [
+                    { x: -slabW, y: -slabH, z: -slabD },
+                    { x:  slabW, y: -slabH, z: -slabD },
+                    { x:  slabW, y: -slabH, z:  slabD },
+                    { x: -slabW, y: -slabH, z:  slabD },
+                    { x: -slabW, y:  slabH, z: -slabD },
+                    { x:  slabW, y:  slabH, z: -slabD },
+                    { x:  slabW, y:  slabH, z:  slabD },
+                    { x: -slabW, y:  slabH, z:  slabD }
+                ].map((pt) => project(rotate3D(pt.x, pt.y, pt.z, rotX, rotY), width, height));
+
+                // Mặt trên & mặt dưới màng ITO trong suốt ánh xanh chàm
+                ctx.beginPath();
+                ctx.moveTo(slabCorners[0].x, slabCorners[0].y);
+                ctx.lineTo(slabCorners[1].x, slabCorners[1].y);
+                ctx.lineTo(slabCorners[2].x, slabCorners[2].y);
+                ctx.lineTo(slabCorners[3].x, slabCorners[3].y);
+                ctx.closePath();
+                ctx.fillStyle = "rgba(99, 102, 241, 0.14)";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(129, 140, 248, 0.45)";
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+
+                const queue = [];
+
+                // Các hạt photon ánh sáng nhìn thấy truyền thẳng xuyên qua màng ITO
+                itoPhotons.forEach((ph, idx) => {
+                    const prog = (tClock * ph.speed + ph.phase) % 1;
+                    const py = -165 + prog * 310;
+                    const pr = project(rotate3D(ph.x, py, ph.z, rotX, rotY), width, height);
+
+                    queue.push({
+                        z: pr.z,
+                        draw: () => {
+                            // Tia sáng truyền qua
+                            const topRay = project(rotate3D(ph.x, -165, ph.z, rotX, rotY), width, height);
+                            const botRay = project(rotate3D(ph.x,  145, ph.z, rotX, rotY), width, height);
+                            ctx.beginPath();
+                            ctx.moveTo(topRay.x, topRay.y);
+                            ctx.lineTo(botRay.x, botRay.y);
+                            ctx.strokeStyle = "rgba(251, 191, 36, 0.18)";
+                            ctx.lineWidth = 1.2;
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(pr.x, pr.y, 8 * pr.scale, 0, Math.PI * 2);
+                            ctx.fillStyle = "rgba(251, 191, 36, 0.25)";
+                            ctx.fill();
+                            drawSphere(pr.x, pr.y, 4.2 * pr.scale, "#fde047", "#ffffff");
+
+                            if (showGuides && idx === 0) {
+                                ctx.font = "600 11px 'JetBrains Mono', monospace";
+                                ctx.fillStyle = "#fde047";
+                                ctx.fillText("Photon (truyền quang)", pr.x + 10, pr.y);
+                            }
+                        }
+                    });
+                });
+
+                // Các electron dẫn chạy dọc lớp màng ITO
+                const driftBoost = 0.6 + heatNorm * 1.4;
+                itoElectrons.forEach((el, idx) => {
+                    const ex = -125 + (((el.x + 125) + tClock * 42 * el.speed * driftBoost) % 250);
+                    const ey = el.y + Math.sin(tClock * 4 + el.phase) * 2.5;
+                    const pr = project(rotate3D(ex, ey, el.z, rotX, rotY), width, height);
+
+                    queue.push({
+                        z: pr.z,
+                        draw: () => {
+                            drawSphere(pr.x, pr.y, 3.8 * pr.scale, "#38bdf8", "#f0f9ff");
+                            if (showGuides && idx === 1) {
+                                ctx.font = "600 11px 'JetBrains Mono', monospace";
+                                ctx.fillStyle = "#38bdf8";
+                                ctx.fillText("e⁻ dẫn (ITO)", pr.x + 8, pr.y - 4);
+                            }
+                        }
+                    });
+                });
+
+                queue.sort((a, b) => b.z - a.z);
+                queue.forEach((item) => item.draw());
+            }
+
+            // Vòng lặp hoạt ảnh chính
+            function renderLoop() {
+                const rect = canvas.getBoundingClientRect();
+                const w = rect.width || 640;
+                const h = rect.height || 420;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Lưới tọa độ nền tinh tế
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.035)";
+                ctx.lineWidth = 1;
+                for (let x = 0; x < w; x += 44) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, h);
+                    ctx.stroke();
+                }
+
+                if (autoRotate && !isDragging) {
+                    tClock += 0.016;
+                    rotY += 0.0034;
+                } else {
+                    tClock += 0.012;
+                }
+
+                if (bendPulse > 0) {
+                    bendPulse = Math.max(0, bendPulse - 0.014);
+                }
+
+                if (activeMode === "atom") {
+                    drawAtomMode(w, h);
+                } else if (activeMode === "fct") {
+                    drawFctMode(w, h);
+                } else {
+                    drawItoMode(w, h);
+                }
+
+                requestAnimationFrame(renderLoop);
+            }
+
+            // Sự kiện kéo chuột & cảm ứng
+            function beginDrag(x, y) {
+                isDragging = true;
+                lastX = x;
+                lastY = y;
+            }
+            function moveDrag(x, y) {
+                if (!isDragging) return;
+                rotY += (x - lastX) * 0.008;
+                rotX += (y - lastY) * 0.008;
+                lastX = x;
+                lastY = y;
+            }
+            function endDrag() {
+                isDragging = false;
+            }
+
+            canvas.addEventListener("mousedown", (e) => beginDrag(e.clientX, e.clientY));
+            window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+            window.addEventListener("mouseup", endDrag);
+
+            canvas.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            canvas.addEventListener("touchmove", (e) => {
+                if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            canvas.addEventListener("touchend", endDrag);
+
+            canvas.addEventListener("wheel", (e) => {
+                e.preventDefault();
+                zoom += e.deltaY * -0.001;
+                zoom = Math.min(Math.max(0.55, zoom), 2.1);
+            }, { passive: false });
+
+            // Điều khiển UI các chế độ & thông số
+            const tabAtom = document.getElementById("tabAtom");
+            const tabFct = document.getElementById("tabFct");
+            const tabIto = document.getElementById("tabIto");
+            const hudTitle = document.getElementById("hudTitle");
+            const panelMode1 = document.getElementById("panelMode1");
+            const panelMode2 = document.getElementById("panelMode2");
+            const panelMode3 = document.getElementById("panelMode3");
+            const btnPauseSpin = document.getElementById("btnPauseSpin");
+            const btnResetCam = document.getElementById("btnResetCam");
+            const btnToggleGuide = document.getElementById("btnToggleGuide");
+            const tempRange = document.getElementById("tempRange");
+            const tempValText = document.getElementById("tempValText");
+            const thermalStateLabel = document.getElementById("thermalStateLabel");
+            const thermalDescLabel = document.getElementById("thermalDescLabel");
+            const btnBendCry = document.getElementById("btnBendCry");
+
+            function syncThermalText() {
+                tempValText.textContent = `${tempCelsius.toFixed(1)} °C`;
+                if (tempCelsius >= 156.6) {
+                    thermalStateLabel.textContent = "Đạt / vượt nóng chảy (156.60 °C)";
+                    thermalStateLabel.style.color = "#fbbf24";
+                    thermalDescLabel.textContent = "Nhiệt độ đạt ngưỡng nóng chảy thấp đặc trưng của Indium; mạng tinh thể mất trật tự xa.";
+                } else if (tempCelsius >= 110) {
+                    thermalStateLabel.textContent = "Gần ngưỡng nóng chảy";
+                    thermalStateLabel.style.color = "#38bdf8";
+                    thermalDescLabel.textContent = "Dao động nhiệt tăng rõ khi tiến gần 156.60 °C, độ bền cơ học giảm mạnh.";
+                } else {
+                    thermalStateLabel.textContent = "Rắn FCT dẻo mềm";
+                    thermalStateLabel.style.color = "#34d399";
+                    thermalDescLabel.textContent = "Dao động nhiệt vừa phải; tinh thể có thể uốn cong và phát tiếng kêu đặc trưng.";
+                }
+            }
+
+            function setMode(newMode) {
+                activeMode = newMode;
+                tabAtom.classList.toggle("active", newMode === "atom");
+                tabFct.classList.toggle("active", newMode === "fct");
+                tabIto.classList.toggle("active", newMode === "ito");
+
+                tabAtom.setAttribute("aria-selected", String(newMode === "atom"));
+                tabFct.setAttribute("aria-selected", String(newMode === "fct"));
+                tabIto.setAttribute("aria-selected", String(newMode === "ito"));
+
+                panelMode1.style.display = newMode === "atom" ? "block" : "none";
+                panelMode2.style.display = newMode === "fct" ? "block" : "none";
+                panelMode3.style.display = newMode === "ito" ? "block" : "none";
+
+                if (newMode === "atom") {
+                    hudTitle.textContent = "CHẾ ĐỘ 1 • NGUYÊN TỬ ¹¹⁵In (49p + 66n • 2,8,18,18,3)";
+                } else if (newMode === "fct") {
+                    hudTitle.textContent = "CHẾ ĐỘ 2 • MẠNG TINH THỂ FCT (c/a ≈ 1.52)";
+                } else {
+                    hudTitle.textContent = "CHẾ ĐỘ 3 • MÀNG DẪN ĐIỆN TRONG SUỐT ITO (In₂O₃:Sn)";
+                }
+            }
+
+            tabAtom.addEventListener("click", () => setMode("atom"));
+            tabFct.addEventListener("click", () => setMode("fct"));
+            tabIto.addEventListener("click", () => setMode("ito"));
+
+            btnPauseSpin.addEventListener("click", () => {
+                autoRotate = !autoRotate;
+                btnPauseSpin.textContent = autoRotate ? "Tạm dừng xoay" : "Tiếp tục xoay";
+            });
+
+            btnResetCam.addEventListener("click", () => {
+                rotX = 0.36;
+                rotY = 0.52;
+                zoom = 1.0;
+            });
+
+            btnToggleGuide.addEventListener("click", () => {
+                showGuides = !showGuides;
+                btnToggleGuide.classList.toggle("active-state", showGuides);
+                btnToggleGuide.textContent = showGuides ? "Quỹ đạo / Lưới: Bật" : "Quỹ đạo / Lưới: Tắt";
+            });
+
+            tempRange.addEventListener("input", (e) => {
+                tempCelsius = parseFloat(e.target.value);
+                syncThermalText();
+            });
+
+            btnBendCry.addEventListener("click", () => {
+                bendPulse = 1.0;
+            });
+
+            window.addEventListener("load", () => {
+                syncThermalText();
+                resizeCanvas();
+                renderLoop();
+            });
+        })();
+
+        /* =====================================================================
+           BIỂU ĐỒ CƠ CẤU TIÊU THỤ INDIUM TOÀN CẦU (HTML5 CANVAS)
+           ===================================================================== */
+        (function () {
+            const chartCanvas = document.getElementById("indiumChartCanvas");
+            const cctx = chartCanvas.getContext("2d");
+            const listEl = document.getElementById("sectorButtonsList");
+            const infoBox = document.getElementById("sectorInfoBox");
+
+            const items = [
+                {
+                    name: "Màng ITO (Màn hình, cảm ứng & hiển thị)",
+                    pct: 64,
+                    color: "#6366f1",
+                    note: "Chiếm tỷ trọng lớn nhất nhờ đặc tính truyền quang cao và dẫn điện tốt của oxit Indium-Thiếc (In₂O₃:Sn) trong màn hình hiển thị và cảm ứng."
+                },
+                {
+                    name: "Hợp kim hàn, nhiệt & bán dẫn III-V (InP, InGaAs)",
+                    pct: 18,
+                    color: "#38bdf8",
+                    note: "Sử dụng trong mối hàn nóng chảy thấp, vật liệu giao diện nhiệt và bán dẫn hợp chất cho truyền dẫn quang học, laser và vi sóng cao tần."
+                },
+                {
+                    name: "Pin mặt trời màng mỏng CIGS",
+                    pct: 10,
+                    color: "#34d399",
+                    note: "Indium tham gia cấu tạo lớp hấp thụ quang điện Cu(In,Ga)Se₂ trong các tấm pin mặt trời màng mỏng đặc thù."
+                },
+                {
+                    name: "Ứng dụng kỹ thuật khác & dự trữ/phòng thí nghiệm",
+                    pct: 8,
+                    color: "#94a3b8",
+                    note: "Bao gồm một số hợp kim chuyên dụng, phosphor, đầu dò vật lý hạt nhân và nghiên cứu vật liệu mới."
+                }
+            ];
+
+            let selectedIndex = 0;
+
+            function updateSectorPanel() {
+                const cur = items[selectedIndex];
+                infoBox.innerHTML = `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                        <strong style="color:#f8fafc; font-size:14px;">${cur.name}</strong>
+                        <span class="font-mono" style="color:${cur.color}; font-weight:700;">~${cur.pct}%</span>
+                    </div>
+                    <p style="margin:0; color:#cbd5e1;">${cur.note}</p>
+                `;
+
+                const btns = listEl.querySelectorAll(".sector-item-btn");
+                btns.forEach((b, i) => b.classList.toggle("active", i === selectedIndex));
+            }
+
+            items.forEach((it, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sector-item-btn" + (idx === 0 ? " active" : "");
+                btn.innerHTML = `
+                    <span style="display:flex; align-items:center; gap:10px; font-weight:600;">
+                        <span style="width:12px; height:12px; border-radius:3px; background:${it.color}; display:inline-block; flex-shrink:0;"></span>
+                        <span>${it.name}</span>
+                    </span>
+                    <span class="font-mono" style="color:${it.color}; font-weight:700;">~${it.pct}%</span>
+                `;
+                btn.addEventListener("click", () => {
+                    selectedIndex = idx;
+                    updateSectorPanel();
+                    drawChart();
+                });
+                listEl.appendChild(btn);
+            });
+
+            function drawChart() {
+                const rect = chartCanvas.getBoundingClientRect();
+                const w = rect.width || 460;
+                const h = rect.height || 310;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                chartCanvas.width = Math.floor(w * dpr);
+                chartCanvas.height = Math.floor(h * dpr);
+                cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                cctx.clearRect(0, 0, w, h);
+
+                const cx = w / 2;
+                const cy = h / 2;
+                const rOut = Math.min(w, h) * 0.38;
+                const rIn = rOut * 0.58;
+
+                let angleAcc = -Math.PI / 2;
+                items.forEach((it, idx) => {
+                    const sweep = (it.pct / 100) * Math.PI * 2;
+                    const endAngle = angleAcc + sweep;
+                    const isSel = idx === selectedIndex;
+                    const mid = (angleAcc + endAngle) / 2;
+                    const push = isSel ? 7 : 0;
+                    const ox = cx + Math.cos(mid) * push;
+                    const oy = cy + Math.sin(mid) * push;
+
+                    cctx.beginPath();
+                    cctx.arc(ox, oy, rOut, angleAcc, endAngle);
+                    cctx.arc(ox, oy, rIn, endAngle, angleAcc, true);
+                    cctx.closePath();
+
+                    cctx.fillStyle = it.color;
+                    cctx.globalAlpha = isSel ? 1 : 0.76;
+                    cctx.fill();
+                    cctx.globalAlpha = 1;
+
+                    cctx.lineWidth = 2;
+                    cctx.strokeStyle = "#101520";
+                    cctx.stroke();
+
+                    angleAcc = endAngle;
+                });
+
+                const active = items[selectedIndex];
+                cctx.fillStyle = "#f8fafc";
+                cctx.font = "700 23px 'JetBrains Mono', monospace";
+                cctx.textAlign = "center";
+                cctx.textBaseline = "middle";
+                cctx.fillText(`~${active.pct}%`, cx, cy - 6);
+
+                cctx.fillStyle = "#94a3b8";
+                cctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+                cctx.fillText("TỶ TRỌNG", cx, cy + 16);
+            }
+
+            chartCanvas.addEventListener("click", (e) => {
+                const rect = chartCanvas.getBoundingClientRect();
+                const dx = e.clientX - rect.left - rect.width / 2;
+                const dy = e.clientY - rect.top - rect.height / 2;
+                let a = Math.atan2(dy, dx) + Math.PI / 2;
+                if (a < 0) a += Math.PI * 2;
+                const pctPos = (a / (Math.PI * 2)) * 100;
+
+                let sum = 0;
+                for (let i = 0; i < items.length; i++) {
+                    sum += items[i].pct;
+                    if (pctPos <= sum) {
+                        selectedIndex = i;
+                        updateSectorPanel();
+                        drawChart();
+                        break;
+                    }
+                }
+            });
+
+            window.addEventListener("resize", drawChart);
+            window.addEventListener("load", () => {
+                updateSectorPanel();
+                drawChart();
+            });
+        })();
+    </script>
+</body>
+</html>
